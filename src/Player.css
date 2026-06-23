@@ -1,0 +1,261 @@
+.fifa-card-scene {
+  width: 260px;
+  height: 380px;
+  margin: 20px;
+  perspective: 1500px;
+}
+
+.fifa-card-flip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
+  transform-style: preserve-3d;
+}
+
+.fifa-card-scene:hover .fifa-card-flip {
+  transform: rotateY(180deg) translateY(-8px);
+}
+
+.fifa-card {
+  position: absolute;
+  inset: 0;
+  padding: 20px 18px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, #2b2410, #050505 60%);
+  border: 1px solid rgba(255, 215, 0, 0.25);
+  box-shadow:
+    0 0 0 1px rgba(255, 215, 0, 0.15),
+    0 15px 35px rgba(0, 0, 0, 0.55),
+    inset 0 0 40px rgba(255, 215, 0, 0.05);
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+
+.fifa-card-scene:hover .fifa-card.fifa-front {
+  box-shadow:
+    0 0 0 1px rgba(255, 215, 0, 0.4),
+    0 25px 50px rgba(0, 0, 0, 0.65),
+    0 0 30px rgba(255, 215, 0, 0.25);
+}
+
+.fifa-front {
+  transform: rotateY(0deg);
+}
+
+.fifa-back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+}
+
+.fifa-card-glow {
+  position: absolute;
+  top: -40%;
+  left: -40%;
+  width: 180%;
+  height: 180%;
+  background: radial-gradient(circle, rgba(255, 215, 0, 0.12), transparent 60%);
+  pointer-events: none;
+}
+
+.fifa-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+}
+
+.fifa-ovr-wrap {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.fifa-ovr {
+  font-size: 30px;
+  font-weight: 900;
+  color: #ffd700;
+  font-family: "Arial Narrow", sans-serif;
+}
+
+.fifa-pos {
+  font-size: 13px;
+  color: #d4af37;
+  letter-spacing: 1px;
+  margin-top: 2px;
+}
+
+.fifa-age {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffd700;
+  background: rgba(255, 215, 0, 0.12);
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  border-radius: 8px;
+  padding: 2px 10px;
+}
+
+.fifa-card-image-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 6px;
+  position: relative;
+  z-index: 2;
+}
+
+.fifa-card-image {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ffd700;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+}
+
+.fifa-card-body {
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.fifa-name {
+  margin: 6px 0 0;
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.fifa-team {
+  margin: 2px 0 12px;
+  font-size: 13px;
+  color: #d4af37;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.fifa-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 215, 0, 0.4),
+    transparent
+  );
+  margin: 10px 0;
+}
+
+.fifa-nationality {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #ccc;
+}
+
+.fifa-label {
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #999;
+}
+
+.fifa-value {
+  font-weight: 700;
+  color: #fff;
+}
+
+.fifa-card-shine {
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.fifa-flip-hint {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: rgba(255, 215, 0, 0.5);
+}
+
+/* BACK OF CARD */
+
+.fifa-back-name {
+  text-align: center;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 19px;
+  font-weight: 900;
+  margin: 4px 0 0;
+  position: relative;
+  z-index: 2;
+}
+
+.fifa-back-ovr {
+  text-align: center;
+  color: #ffd700;
+  font-size: 13px;
+  letter-spacing: 1px;
+  margin: 2px 0 16px;
+  position: relative;
+  z-index: 2;
+}
+
+.fifa-stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  z-index: 2;
+  flex: 1;
+}
+
+.stat-row {
+  display: grid;
+  grid-template-columns: 36px 1fr 30px;
+  align-items: center;
+  gap: 8px;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 800;
+  color: #d4af37;
+  letter-spacing: 0.5px;
+}
+
+.stat-bar-track {
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #d4af37, #ffd700);
+  border-radius: 3px;
+}
+
+.stat-value {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  text-align: right;
+}
